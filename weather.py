@@ -1,9 +1,11 @@
-#pip install requests
-#pip install mysql-connector-python
-
-import requests
 from audio import audio_gtts
-from settings import api_key, lat, lon, lang
+from datetime import datetime
+import requests
+from settings import api_key, lat, lon, lang, month_names, day_names
+
+
+month_names = month_names
+day_names = day_names
 api_key = api_key
 lat = lat
 lon = lon
@@ -34,6 +36,22 @@ def weather_info():
     print(text)   
     return temp, descrip, hum, wind,text
 
+def audio_clock(hour, minute, meridiem):
+    print('clock')
+    if meridiem == "AM":
+        leer = f" Buenos dias, la hora actual es: {hour} de la mañana y {minute} minutos "
+
+    elif meridiem== "PM":
+        if hour < 7 or hour == 12:
+            leer = f" Buenas tardes, la hora actual es: {hour} de la tarde y {minute} minutos "
+        else:
+            leer = f" Buenas noches, la hora actual es: {hour} de la noche y {minute} minutos "
+    audio_gtts(leer)
+
+def execute_tasks(hour, minute, meridiem, text_weather):
+    audio_clock(hour, minute, meridiem)
+    if text_weather!="":
+        audio_gtts(text_weather)
 
 
 
